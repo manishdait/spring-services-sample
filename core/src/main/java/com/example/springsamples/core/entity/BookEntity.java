@@ -5,6 +5,7 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 
+/** Database entity that extends {@link AbstractEntity} from the spring-services-core data module */
 @Entity
 @Table(name = "books")
 public class BookEntity extends AbstractEntity {

@@ -12,10 +12,17 @@ import org.jspecify.annotations.NonNull;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 
+/**
+ * Service responsible for managing book data and persistence operations.
+ *
+ * <p>Extends {@link AbstractDbBackedDataService} provided by spring-services-core data module,
+ * contain CRUD operations, entity-to-DTO mapping, and entity lifecycle event publishing.
+ */
 @Service
 public class BookService extends AbstractDbBackedDataService<BookEntity, BookDto> {
   private final BookRepository repository;
 
+  /** Creates a book service with the required repository and event publisher */
   public BookService(
       @NonNull BookRepository repository, @NonNull ApplicationEventPublisher eventPublisher) {
     Objects.requireNonNull(repository, "repository must not be null");

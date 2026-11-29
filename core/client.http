@@ -1,0 +1,73 @@
+### Check database health (GET request - Public API)
+GET http://localhost:8081/api/public/db-health
+
+
+### Get all Books (GET request - JWT Authentication)
+GET http://localhost:8081/api/books
+Authorization: Bearer {{auth_token}}
+
+### Get Book by ID (GET request - JWT Authentication)
+@bookId = 550e8400-e29b-41d4-a716-446655440000
+
+GET http://localhost:8081/api/books/{{bookId}}
+Authorization: Bearer {{auth_token}}
+
+### Crate new book (POST request - JWT Authentication)
+POST http://localhost:8081/api/books
+Content-Type: application/json
+Authorization: Bearer {{auth_token}}
+
+{
+  "title": "Clean Code",
+  "author": "Robert C. Martin",
+  "isbn": "97801323508834"
+}
+
+### Update book (PUT request - JWT Authentication)
+PUT http://localhost:8081/api/books/{{bookId}}
+Content-Type: application/json
+Authorization: Bearer {{auth_token}}
+
+{
+  "title": "Clean Code",
+  "author": "Robert Martin",
+  "isbn": "97801323508834"
+}
+
+### Delete book by ID (DELETE request - JWT Authentication)
+DELETE http://localhost:8081/api/books/{{bookId}}
+Authorization: Bearer {{auth_token}}
+
+
+### Create an API-Key (POST request - JWT Authentication)
+POST http://localhost:8081/api/api-key
+Content-Type: application/json
+Authorization: Bearer {{auth_token}}
+
+{
+  "name": "CI Pipeline"
+}
+
+> {%
+    client.global.set("api_key", response.body.key);
+%}
+
+
+### Fetch books using enternal endpoint (GET request - API-Key Authentication)
+GET http://localhost:8081/api/external/books
+X-API-Key: {{api_key}}
+
+### Get book by ID using enternal endpoint (GET request - API-Key Authentication)
+GET http://localhost:8081/api/external/books/{{bookId}}
+X-API-Key: {{api_key}}
+
+
+### Get accessToken form keycloak
+POST http://localhost:8080/realms/spring-services-samples/protocol/openid-connect/token
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=password&client_id=samples-rest-api&username=jhondoe&password=password
+
+> {%
+    client.global.set("auth_token", response.body.access_token);
+%}

@@ -30,7 +30,7 @@ public class AppConfig {
     return new OpenAPI()
         .info(
             new Info()
-                .title("Spring Services Core – Sample Application")
+                .title("Spring Services Core - Sample Application")
                 .description(
                     "A sample Spring Boot application demonstrating the core functionalities provided by Spring Services Core"))
         .components(

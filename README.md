@@ -8,7 +8,7 @@ Sample applications showing how to use [spring-services](https://github.com/Open
 git clone https://github.com/manishdait/spring-services-sample
 cd spring-services-sample
 
-# run docker compose
+# setup docker containers
 docker compose up -d
 
 # run the sample
@@ -21,4 +21,4 @@ docker compose up -d
 ```
 
 ## Samples Guides
-- **[Spring Services Core Sample Guide](core/guide.md)**.
+- **[Spring Services Core - Sample Application Guide](core/guide.md)**.

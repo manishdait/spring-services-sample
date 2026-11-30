@@ -240,10 +240,10 @@ the failure cases. Run the requests from top to bottom.
 
 ```http
 ### Get a challenge (GET request - Public API)
-GET http://localhost:8081/api/altcha/challenge
+GET http://localhost:8082/api/altcha/challenge
 
 ### Submit form without altcha (POST request - Public API)
-POST http://localhost:8081/api/form
+POST http://localhost:8082/api/form
 Content-Type: application/json
 Accept-Language: en
 
@@ -253,7 +253,7 @@ Accept-Language: en
 }
 
 ### Submit form withinvalid altcha (POST request - Public API)
-POST http://localhost:8081/api/form
+POST http://localhost:8082/api/form
 Content-Type: application/json
 
 {

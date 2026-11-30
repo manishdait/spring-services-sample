@@ -19,6 +19,7 @@
     <url>https://github.com/manishdait/spring-samples-sample</url>
     <modules>
         <module>core</module>
+        <module>altcha</module>
     </modules>
 
     <properties>

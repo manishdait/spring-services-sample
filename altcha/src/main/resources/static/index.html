@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Spring Services ALTCHA Sample</title>
+
+    <!-- ALTCHA widget (https://altcha.org/docs/integration/widget/) -->
+    <script async defer type="module" src="https://cdn.jsdelivr.net/gh/altcha-org/altcha/dist/main/altcha.min.js"></script>
+
+    <link rel="stylesheet" href="/index.css">
+</head>
+<body>
+<main>
+    <h1>Spring Services Altcha Sample</h1>
+    <p class="lead">No authentication required</p>
+
+    <form id="message-form" novalidate>
+        <label>
+            Name
+            <input name="name" autocomplete="name" required>
+        </label>
+
+        <label>
+            Message
+            <textarea name="message" required></textarea>
+        </label>
+
+        <altcha-widget id="altcha" challenge="/api/altcha/challenge" name="altcha"></altcha-widget>
+
+        <button type="submit">Send</button>
+    </form>
+
+    <div id="status" role="status" aria-live="polite" hidden></div>
+</main>
+
+<script>
+    const form = document.getElementById("message-form");
+    const widget = document.getElementById("altcha");
+    const status = document.getElementById("status");
+
+    const button = form.querySelector("button");
+
+    function show(kind, text, slug) {
+        status.className = kind;
+        status.textContent = text;
+        if (slug) {
+            const small = document.createElement("small");
+            small.textContent = slug;
+            status.appendChild(small);
+        }
+        status.hidden = false;
+    }
+
+    // problem-detail:  { type: ".../altcha-reused", detail: "..." }
+    function readError(body) {
+        const slug = body.code ?? (body.type ? body.type : null);
+        const text = body.detail ?? body.message ?? body.title ?? "The request could not be sent.";
+        return { slug, text };
+    }
+
+    form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        status.hidden = true;
+        if (!form.reportValidity()) {
+            return;
+        }
+
+        // data contain the widget's  `altcha` field.
+        const data = Object.fromEntries(new FormData(form));
+
+        button.disabled = true;
+        try {
+            const response = await fetch("/api/form", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json, application/problem+json",
+                    "Accept-Language": navigator.language
+                },
+                body: JSON.stringify(data)
+            });
+
+            if (response.ok) {
+                form.reset();
+                widget.reset?.();
+                show("ok", "Thanks! Your message was sent.");
+                return;
+            }
+
+            const body = await response.json().catch(() => ({}));
+            const { slug, text } = readError(body);
+            show("error", text, slug);
+
+            // challenge is accepted once, get new one for the other attempt.
+            widget.reset?.();
+        } catch (e) {
+            show("error", "The server could not be reached. Please try again.");
+        } finally {
+            button.disabled = false;
+        }
+    });
+</script>
+</body>
+</html>

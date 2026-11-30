@@ -1,5 +1,6 @@
 package com.example.springsamples.core.config;
 
+import com.example.springsamples.core.service.KeycloakClient;
 import io.swagger.v3.oas.models.Components;
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.info.Info;
@@ -10,6 +11,9 @@ import org.springframework.core.annotation.Order;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.web.client.RestClient;
+import org.springframework.web.client.support.RestClientAdapter;
+import org.springframework.web.service.invoker.HttpServiceProxyFactory;
 
 @Configuration(proxyBeanMethods = false)
 public class AppConfig {
@@ -49,5 +53,16 @@ public class AppConfig {
                         .type(SecurityScheme.Type.APIKEY)
                         .in(SecurityScheme.In.HEADER)
                         .name("X-API-Key")));
+  }
+
+  @Bean
+  public KeycloakClient keycloakClient() {
+    var restClient =
+        RestClient.builder()
+            .baseUrl("http://localhost:8080/realms/spring-services-samples")
+            .build();
+    var restClientAdapter = RestClientAdapter.create(restClient);
+    var httpServiceProxyFactory = HttpServiceProxyFactory.builderFor(restClientAdapter).build();
+    return httpServiceProxyFactory.createClient(KeycloakClient.class);
   }
 }

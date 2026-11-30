@@ -1,0 +1,22 @@
+### Get a challenge (GET request - Public API)
+GET http://localhost:8081/api/altcha/challenge
+
+### Submit form without altcha (POST request - Public API)
+POST http://localhost:8081/api/form
+Content-Type: application/json
+Accept-Language: en
+
+{
+  "name": "Jhon Doe",
+  "message": "Hello!"
+}
+
+### Submit form withinvalid altcha (POST request - Public API)
+POST http://localhost:8081/api/form
+Content-Type: application/json
+
+{
+  "name": "Jhon Doe",
+  "message": "Hello!",
+  "altcha": "not-a-payload"
+}

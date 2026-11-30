@@ -286,4 +286,5 @@ Every error, including `401` and `403`, is returned as `application/problem+json
 - [ ] Users `/api/me` with `UserService.getCurrentUser()`
 - [ ] Role annotations examples using `@RequiresAppAdmin`
 - [x] Keycloak in Docker Compose with a realm export
+- [ ] Add a global exception handler for the application
  

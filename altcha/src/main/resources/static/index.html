@@ -13,7 +13,7 @@
 <body>
 <main>
     <h1>Spring Services Altcha Sample</h1>
-    <p class="lead">No authentication required</p>
+    <p class="lead">A captcha in your browser keeps bots out</p>
 
     <form id="message-form" novalidate>
         <label>
@@ -28,8 +28,15 @@
 
         <altcha-widget id="altcha" challenge="/api/altcha/challenge" name="altcha"></altcha-widget>
 
-        <button type="submit">Send</button>
+        <button id="submit-btn" type="submit">Send</button>
     </form>
+
+    <section id="replay-section">
+        <h2>Replay last payload</h2>
+        <p class="lead">Re-sends the last successful request. Last altcha payload</p>
+        <pre id="replay-payload" aria-readonly="true">Last request is empty...</pre>
+        <button id="replay-btn" type="button" disabled>Send Replay</button>
+    </section>
 
     <div id="status" role="status" aria-live="polite" hidden></div>
 </main>
@@ -38,8 +45,11 @@
     const form = document.getElementById("message-form");
     const widget = document.getElementById("altcha");
     const status = document.getElementById("status");
+    const submitButton = document.getElementById("submit-btn");
+    const replayButton = document.getElementById("replay-btn");
+    const replayPayload = document.getElementById("replay-payload");
 
-    const button = form.querySelector("button");
+    let replayData = null;
 
     function show(kind, text, slug) {
         status.className = kind;
@@ -52,11 +62,33 @@
         status.hidden = false;
     }
 
-    // problem-detail:  { type: ".../altcha-reused", detail: "..." }
+    // problem-detail: { type: ".../altcha-reused", detail: "..." }
     function readError(body) {
-        const slug = body.code ?? (body.type ? body.type : null);
+        const slug = body.code ?? body.type ?? null;
         const text = body.detail ?? body.message ?? body.title ?? "The request could not be sent.";
         return { slug, text };
+    }
+
+    function setBusy(busy) {
+        submitButton.disabled = busy;
+        replayButton.disabled = busy || replayData === null;
+    }
+
+    async function send(data) {
+        const response = await fetch("/api/form", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json, application/problem+json",
+                "Accept-Language": navigator.language
+            },
+            body: JSON.stringify(data)
+        });
+        if (response.ok) {
+            return { ok: true };
+        }
+        const body = await response.json().catch(() => ({}));
+        return { ok: false, ...readError(body) };
     }
 
     form.addEventListener("submit", async (event) => {
@@ -66,38 +98,48 @@
             return;
         }
 
-        // data contain the widget's  `altcha` field.
+        // data contains the widget's `altcha` field.
         const data = Object.fromEntries(new FormData(form));
 
-        button.disabled = true;
+        setBusy(true);
         try {
-            const response = await fetch("/api/form", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    "Accept": "application/json, application/problem+json",
-                    "Accept-Language": navigator.language
-                },
-                body: JSON.stringify(data)
-            });
-
-            if (response.ok) {
+            const result = await send(data);
+            if (result.ok) {
+                // Freeze a copy so later edits can't change what gets replayed.
+                replayData = Object.freeze({ ...data });
+                replayPayload.textContent = JSON.stringify(replayData, null, 2);
                 form.reset();
                 widget.reset?.();
                 show("ok", "Thanks! Your message was sent.");
                 return;
             }
-
-            const body = await response.json().catch(() => ({}));
-            const { slug, text } = readError(body);
-            show("error", text, slug);
-
-            // challenge is accepted once, get new one for the other attempt.
+            show("error", result.text, result.slug);
+            // challenge is accepted once, get a new one for the next attempt.
             widget.reset?.();
         } catch (e) {
             show("error", "The server could not be reached. Please try again.");
         } finally {
-            button.disabled = false;
+            setBusy(false);
+        }
+    });
+
+    replayButton.addEventListener("click", async () => {
+        if (!replayData) {
+            return;
+        }
+        status.hidden = true;
+        setBusy(true);
+        try {
+            const result = await send(replayData);
+            if (result.ok) {
+                show("ok", "Replay was accepted (the token was not rejected as reused).");
+            } else {
+                show("error", result.text, result.slug);
+            }
+        } catch (e) {
+            show("error", "The server could not be reached. Please try again.");
+        } finally {
+            setBusy(false);
         }
     });
 </script>

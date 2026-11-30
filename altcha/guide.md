@@ -278,4 +278,4 @@ browser's developer tools (Network tab) and send it again from the HTTP client. 
 ## TODO
 
 - [ ] Add an end point to perform replay scenario
-- [ ] Replay scenario for web application
+- [x] Replay scenario for web application

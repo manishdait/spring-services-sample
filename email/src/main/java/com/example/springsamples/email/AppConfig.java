@@ -1,5 +1,7 @@
 package com.example.springsamples.email;
 
+import io.swagger.v3.oas.models.OpenAPI;
+import io.swagger.v3.oas.models.info.Info;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.annotation.Order;
@@ -19,5 +21,16 @@ public class AppConfig {
         })
         .csrf(AbstractHttpConfigurer::disable)
         .build();
+  }
+
+  /** OpenApi documentation configuration */
+  @Bean
+  public OpenAPI openAPI() {
+    return new OpenAPI()
+        .info(
+            new Info()
+                .title("Spring Services Email - Sample Application")
+                .description(
+                    "A sample Spring Boot application demonstrating the functionalities provided by Spring Services Email"));
   }
 }

@@ -23,5 +23,6 @@ docker compose up -d
 ## Samples Guides
 - **[Spring Services Core - Sample Application Guide](core/guide.md)**. 
 - **[Spring Services Altcha - Sample Application Guide](altcha/guide.md)**.
-- **[Spring Services Email - Sample Application Guide](email/guide.md)**.
+- **[Spring Services Email - Sample Application Guide](email/guide.md)**. 
+- **[Spring Services MCP - Sample Application Guide](mcp/guide.md)**.
 

@@ -23,7 +23,6 @@ spring:
         jwt:
           issuer-uri: http://localhost:8080/realms/spring-services-samples
 
-
   mail:
     host: localhost
     port: 1025

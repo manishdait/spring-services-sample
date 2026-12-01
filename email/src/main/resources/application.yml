@@ -1,0 +1,44 @@
+spring:
+  application:
+    name: "spring-service-sample-email"
+
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5432/service_db
+    username: postgres
+    password: password
+
+  jpa:
+    database: postgresql
+    hibernate:
+      ddl-auto: update
+    properties:
+      jakarta:
+        persistence:
+          create-database-schemas: true
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8080/realms/spring-services-samples
+
+
+  mail:
+    host: localhost
+    port: 1025
+    username: admin
+    password: password
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: false
+
+open-elements:
+  email:
+    from: springsample@dev.in
+
+server:
+  port: 8083

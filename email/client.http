@@ -1,0 +1,9 @@
+### Send an email (POST request)
+POST http://localhost:8083/api/email
+Content-Type: application/json
+
+{
+  "to": "jhondoe@dev.in",
+  "subject": "Test Spring Services Samples",
+  "body": "Hi Jhon Doe welcome to spring-services-email samples."
+}

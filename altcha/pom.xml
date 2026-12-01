@@ -10,11 +10,7 @@
     <artifactId>altcha</artifactId>
 
     <name>altcha</name>
-    <url>https://github.com/manishdait/spring-samples-sample/core</url>
-
-    <properties>
-        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    </properties>
+    <url>https://github.com/manishdait/spring-samples-sample/altcha</url>
 
     <dependencies>
         <dependency>

@@ -47,6 +47,18 @@ services:
     networks:
       - spring-services
 
+  mailpit:
+    image: axllent/mailpit
+    container_name: mailpit
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+    environment:
+      - MP_SMTP_AUTH=admin:password
+      - MP_SMTP_AUTH_ALLOW_INSECURE=true
+    networks:
+      - spring-services
+
 volumes:
   pg_data: {}
   pgadmin_data: {}

@@ -1,0 +1,17 @@
+### Upload a file (POST request)
+POST http://localhost:8084/api/store/report.txt
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="report.txt"
+Content-Type: text/plain
+
+This is a test file.
+--WebAppBoundary--
+
+### Download a file (GET request)
+GET http://localhost:8084/api/store/report.txt
+Accept: application/octet-stream
+
+### Delete a file (DELETE request)
+DELETE http://localhost:8084/api/store/report.txt

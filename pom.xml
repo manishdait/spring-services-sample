@@ -22,6 +22,7 @@
         <module>altcha</module>
         <module>email</module>
         <module>mcp</module>
+        <module>storage</module>
     </modules>
 
     <properties>

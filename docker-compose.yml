@@ -59,9 +59,56 @@ services:
     networks:
       - spring-services
 
+  record-store:
+    image: ghcr.io/openelementslabs/record-store
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "7600:7600"
+      - "127.0.0.1:7601:7601"
+    environment:
+      - RECORD_STORE_ROOT_ACCESS_KEY=5a489c2083e6a083ae3748ed42e2212019fbeb7f
+      - RECORD_STORE_ROOT_SECRET_KEY=2a8dbb74118ce1065d5853c0181978022d2274e3c1c76582b043929e097ac9cf
+      - RECORD_STORE_CREDENTIAL_MASTER_KEY=248c072a355a27a103a2bf6cc7c103d95839b2c0890eebb67c2ae3daa6b9fb8a
+      - RECORD_STORE_MANAGEMENT_SYSTEM_TOKEN=2ed8badacb62af3ae6b08997e99ed9ea1b0d1eabd52951c2fe98bac67d4406eb
+      - RECORD_STORE_STORAGE_ENCRYPTION_ENABLED=true
+      - RECORD_STORE_LOG_JSON=true
+    volumes:
+      - record_store_data:/var/lib/record-store
+    healthcheck:
+      test: [ "CMD", "record-store", "status", "--endpoint", "http://127.0.0.1:7601" ]
+      interval: 30s
+      timeout: 5s
+      start_period: 5s
+      retries: 3
+    networks:
+      - spring-services
+
+  console:
+    image: ghcr.io/openelementslabs/record-store-console
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    depends_on:
+      record-store:
+        condition: service_healthy
+    ports:
+      - "7602:7602"
+    environment:
+      - RECORD_STORE_API_URL=http://record-store:7601
+      - RECORD_STORE_CONSOLE_SECURE_COOKIES=true
+    networks:
+      - spring-services
+
 volumes:
   pg_data: {}
   pgadmin_data: {}
+  record_store_data: {}
 
 networks:
   spring-services:

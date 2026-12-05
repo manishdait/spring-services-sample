@@ -24,4 +24,4 @@ spring:
           issuer-uri: http://localhost:8080/realms/spring-services-samples
 
 server:
-  port: 8084
+  port: 8085

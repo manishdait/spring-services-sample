@@ -1,0 +1,37 @@
+spring:
+  application:
+    name: "spring-service-sample-storage"
+
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5432/service_db
+    username: postgres
+    password: password
+
+  jpa:
+    database: postgresql
+    hibernate:
+      ddl-auto: update
+    properties:
+      jakarta:
+        persistence:
+          create-database-schemas: true
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8080/realms/spring-services-samples
+
+openelements:
+  storage:
+    type: "s3"
+    s3:
+      endpoint: http://localhost:7600
+      access-key: 5a489c2083e6a083ae3748ed42e2212019fbeb7f
+      secret-key: 2a8dbb74118ce1065d5853c0181978022d2274e3c1c76582b043929e097ac9cf
+      region: us-east-1
+      bucket: sample-bucket
+
+server:
+  port: 8084

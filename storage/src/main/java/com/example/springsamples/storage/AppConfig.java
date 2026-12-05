@@ -11,13 +11,13 @@ import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration(proxyBeanMethods = false)
 public class AppConfig {
-  /** Make `/api/storage` endpoint publicly available */
+  /** Make `/api/store` endpoint publicly available */
   @Bean
   @Order(0)
   public SecurityFilterChain publicFilterChain(HttpSecurity http) {
-    return http.securityMatcher("/api/storage/**")
+    return http.securityMatcher("/api/store/**")
         .authorizeHttpRequests(request -> {
-          request.requestMatchers("/api/storage/**").permitAll().anyRequest().denyAll();
+          request.requestMatchers("/api/store/**").permitAll().anyRequest().denyAll();
         })
         .csrf(AbstractHttpConfigurer::disable)
         .build();
